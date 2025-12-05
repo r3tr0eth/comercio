@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Roulette Madrid - Cafeterías de Especialidad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #e94560, #f9a826);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .card.reveal {
+            animation: reveal 0.6s ease-out;
+        }
+
+        @keyframes reveal {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .placeholder {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .placeholder-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .coffee-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #f9a826;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .coffee-neighborhood {
+            display: inline-block;
+            background: linear-gradient(135deg, #e94560, #f9a826);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .coffee-address {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .coffee-specialty {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .coffee-specialty h4 {
+            color: #e94560;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .coffee-specialty p {
+            color: #ddd;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .maps-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+        }
+
+        .maps-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        .randomize-btn {
+            background: linear-gradient(135deg, #e94560 0%, #f9a826 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.3);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .randomize-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .randomize-btn:active {
+            transform: translateY(0);
+        }
+
+        .randomize-btn.spinning .btn-icon {
+            animation: spin 0.5s ease-in-out;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stats {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #f9a826;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .logo {
+                font-size: 3rem;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .coffee-name {
+                font-size: 1.4rem;
+            }
+
+            .randomize-btn {
+                padding: 15px 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">☕</div>
+        <h1>Coffee Roulette</h1>
+        <p class="subtitle">Descubre cafeterías de especialidad en Madrid</p>
+
+        <div class="card" id="card">
+            <div id="placeholder">
+                <div class="placeholder-icon">🎰</div>
+                <p class="placeholder">Pulsa el botón para descubrir<br>tu próxima cafetería favorita</p>
+            </div>
+            <div id="result" class="hidden">
+                <h2 class="coffee-name" id="coffeeName"></h2>
+                <span class="coffee-neighborhood" id="coffeeNeighborhood"></span>
+                <p class="coffee-address">
+                    <span>📍</span>
+                    <span id="coffeeAddress"></span>
+                </p>
+                <div class="coffee-specialty">
+                    <h4>⭐ Especialidad</h4>
+                    <p id="coffeeSpecialty"></p>
+                </div>
+                <a href="#" class="maps-link" id="mapsLink" target="_blank">
+                    <span>🗺️</span>
+                    <span>Ver en Google Maps</span>
+                </a>
+            </div>
+        </div>
+
+        <button class="randomize-btn" id="randomizeBtn" onclick="randomizeCoffee()">
+            <span class="btn-icon">🎲</span>
+            <span>Sorpréndeme</span>
+        </button>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number" id="totalCafes">15</span>
+                <span>Cafeterías</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">100%</span>
+                <span>Specialty</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">Madrid</span>
+                <span>Ciudad</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>Hecho con ❤️ para amantes del café | Hackathon 2024</p>
+        </footer>
+    </div>
+
+    <script>
+        // Base de datos de cafeterías de especialidad en Madrid
+        const cafeterias = [
+            {
+                name: "Toma Café",
+                neighborhood: "Malasaña",
+                address: "Calle de la Palma, 49",
+                specialty: "Pioneros desde 2011. Café de origen con respeto reverencial. Prueba su espresso de finca única o el cold brew en verano.",
+                coordinates: "40.4245,-3.7058"
+            },
+            {
+                name: "Hola Coffee",
+                neighborhood: "Malasaña",
+                address: "Calle del Dr. Fourquet, 33",
+                specialty: "Spanish Barista Champion 2016. Famoso por su Spanish Latte con leche condensada y azafrán infusionado. Granos de Colombia, Puerto Rico y Kenia.",
+                coordinates: "40.4088,-3.6975"
+            },
+            {
+                name: "Naji Specialty Coffee",
+                neighborhood: "Chamberí",
+                address: "Calle del Cardenal Cisneros, 39",
+                specialty: "Reconocido por Financial Times como la cafetería más inventiva de Europa. Su Pistacho Latte es legendario.",
+                coordinates: "40.4352,-3.7012"
+            },
+            {
+                name: "Acid Café",
+                neighborhood: "Barrio de las Letras",
+                address: "Calle del León, 11",
+                specialty: "Café danés La Cabra desde 2017. Bollería artesanal exquisita. Ambiente acogedor para trabajar o leer.",
+                coordinates: "40.4143,-3.6996"
+            },
+            {
+                name: "Nicho Coffee",
+                neighborhood: "Malasaña",
+                address: "Calle del Pez, 20",
+                specialty: "El mejor café de Malasaña con aire oriental. Su dueño de origen chino trae una perspectiva única al specialty coffee.",
+                coordinates: "40.4253,-3.7063"
+            },
+            {
+                name: "Bianchi Kiosco Caffè",
+                neighborhood: "Malasaña",
+                address: "Calle del Espíritu Santo, 31",
+                specialty: "Modesto kiosco convertido en parada obligatoria. Espresso italiano perfecto con toque madrileño.",
+                coordinates: "40.4267,-3.7052"
+            },
+            {
+                name: "Nica Specialty Coffee",
+                neighborhood: "Chamberí",
+                address: "Calle de Ponzano, 47",
+                specialty: "Puntuación 4.9 en Google. Tuestan su propio café con atención ultra personalizada. El flat white es imprescindible.",
+                coordinates: "40.4401,-3.6987"
+            },
+            {
+                name: "Space Specialty Coffee",
+                neighborhood: "Atocha",
+                address: "Calle de Santa Isabel, 25",
+                specialty: "Repostería 100% artesanal con cinnamon rolls famosos. Café de especialidad cerca de los museos del Prado y Reina Sofía.",
+                coordinates: "40.4109,-3.6936"
+            },
+            {
+                name: "Pink Bourbon Café",
+                neighborhood: "Salamanca",
+                address: "Calle de Villanueva, 36",
+                specialty: "Puntuación perfecta de 5 en Google. Antiguo quiosco reconvertido. Café de 7g roasters con bollería premium.",
+                coordinates: "40.4253,-3.6845"
+            },
+            {
+                name: "Religion Speciality Coffee",
+                neighborhood: "Chamberí",
+                address: "Calle de Fuencarral, 126",
+                specialty: "Templo cafetero con orígenes únicos de Cup of Excellence. Pionero del wellness café con bebidas funcionales.",
+                coordinates: "40.4318,-3.7015"
+            },
+            {
+                name: "Osom Coffee",
+                neighborhood: "Chamberí",
+                address: "Calle de Zurbano, 59",
+                specialty: "Más que café: una comunidad. Tres locales con diseño ecléctico y sostenible. Ambiente único para creativos.",
+                coordinates: "40.4356,-3.6943"
+            },
+            {
+                name: "East Crema Coffee",
+                neighborhood: "Chamberí",
+                address: "Calle de Fernández de la Hoz, 52",
+                specialty: "Selección premium de granos de Etiopía, Colombia y más. Baristas expertos y ambiente minimalista japonés.",
+                coordinates: "40.4389,-3.6912"
+            },
+            {
+                name: "Monsieur Café",
+                neighborhood: "Chamberí",
+                address: "Calle de Cardenal Cisneros, 26",
+                specialty: "Montado por dos francesas. Café de altísima calidad con especialidades como croque-monsieur artesanal.",
+                coordinates: "40.4347,-3.7021"
+            },
+            {
+                name: "Umami Specialty Coffee",
+                neighborhood: "Centro",
+                address: "Calle de Velarde, 22",
+                specialty: "Famoso por su Pink Latte con toque de remolacha: dulzor natural y color rosa Instagram-friendly.",
+                coordinates: "40.4271,-3.7034"
+            },
+            {
+                name: "Misión Café",
+                neighborhood: "La Latina",
+                address: "Calle de los Relatores, 19",
+                specialty: "Café australiano de tercera ola. Brunch espectacular con huevos benedict y su signature flat white.",
+                coordinates: "40.4119,-3.7067"
+            }
+        ];
+
+        let lastIndex = -1;
+
+        function randomizeCoffee() {
+            const btn = document.getElementById('randomizeBtn');
+            const card = document.getElementById('card');
+            const placeholder = document.getElementById('placeholder');
+            const result = document.getElementById('result');
+
+            // Add spinning animation
+            btn.classList.add('spinning');
+
+            // Get random cafe (different from last one)
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * cafeterias.length);
+            } while (randomIndex === lastIndex && cafeterias.length > 1);
+            lastIndex = randomIndex;
+
+            const cafe = cafeterias[randomIndex];
+
+            // Small delay for effect
+            setTimeout(() => {
+                // Hide placeholder, show result
+                placeholder.classList.add('hidden');
+                result.classList.remove('hidden');
+
+                // Populate data
+                document.getElementById('coffeeName').textContent = cafe.name;
+                document.getElementById('coffeeNeighborhood').textContent = cafe.neighborhood;
+                document.getElementById('coffeeAddress').textContent = cafe.address;
+                document.getElementById('coffeeSpecialty').textContent = cafe.specialty;
+
+                // Google Maps link
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cafe.name + ' ' + cafe.address + ' Madrid')}`;
+                document.getElementById('mapsLink').href = mapsUrl;
+
+                // Trigger reveal animation
+                card.classList.remove('reveal');
+                void card.offsetWidth; // Force reflow
+                card.classList.add('reveal');
+
+                btn.classList.remove('spinning');
+            }, 300);
+        }
+
+        // Update total cafes count
+        document.getElementById('totalCafes').textContent = cafeterias.length;
+    </script>
+</body>
+</html>
